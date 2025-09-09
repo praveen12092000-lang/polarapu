@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Community Platform</h1>
+    <nav>
+      <button onclick="showSection('todo')">To-Do List</button>
+      <button onclick="showSection('lostfound')">Lost & Found</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- To-Do Section -->
+    <section id="todoSection">
+      <h2>To-Do List</h2>
+      <form id="todoForm">
+        <input type="text" id="taskInput" placeholder="Add a new task..." required>
+        <button type="submit">Add Task</button>
+      </form>
+      <ul id="todoList"></ul>
+    </section>
+
+    <!-- Lost & Found Section -->
+    <section id="lostfoundSection" style="display: none;">
+      <h2>Lost & Found</h2>
+      <form id="postForm" enctype="multipart/form-data">
+        <label>
+          Item Type:
+          <select id="itemType" name="itemType">
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+          </select>
+        </label>
+        <label>
+          Description:
+          <textarea id="description" name="description" required></textarea>
+        </label>
+        <label>
+          Location:
+          <input type="text" id="location" name="location" required>
+        </label>
+        <label>
+          Upload Photo:
+          <input type="file" id="uploadPhoto" name="photo" accept="image/*">
+        </label>
+        <button type="submit">Post</button>
+      </form>
+
+      <h3>Community Posts</h3>
+      <div id="postsContainer"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Community Platform</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
